@@ -23,7 +23,7 @@ COPY --from=builder /install/bin /usr/local/bin
 # Set PATH
 ENV PATH=/usr/local/bin:$PATH
 # Ensure WebSocket dependencies are available (install directly in final stage)
-RUN pip install flask-socketio==5.3.6 python-socketio==5.16.2 gevent==25.9.1 gevent-websocket==0.10.1 eventlet==0.40.3 dnspython==2.9.2 --no-cache-dir
+RUN pip install flask-socketio==5.3.6 python-socketio==5.16.2 gevent==25.9.1 gevent-websocket==0.10.1 eventlet==0.40.3 --no-cache-dir
 # Keep packaging tools patched (base image ships older setuptools/wheel)
 RUN pip install --no-cache-dir --upgrade setuptools==84.1.0 "wheel>=0.46.2"
 # Copy application files

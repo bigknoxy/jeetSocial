@@ -13,7 +13,6 @@ setuptools==84.1.0
 flask-socketio==5.3.6
 python-socketio==5.16.2
 eventlet==0.40.3
-dnspython==2.9.2
 gevent==25.9.1
 gevent-websocket==0.10.1
 gunicorn
