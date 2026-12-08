@@ -43,6 +43,13 @@ COPY run_socketio.py run_socketio.py
 RUN chmod +x wait-for-it.sh wait-for-db-healthy.sh
 # Create instance dir
 RUN mkdir -p /app/instance
+# Drop pip from the runtime image: the base image's pip vendors packages with known advisories
+RUN python -m pip uninstall -y pip
+# Run as an unprivileged user
+RUN adduser -D -u 1000 app && chown -R app:app /app
+USER app
 
 EXPOSE 5678
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+  CMD python -c "import socket; socket.create_connection(('127.0.0.1', 5678), 3)" || exit 1
 CMD ["python", "run.py"]
