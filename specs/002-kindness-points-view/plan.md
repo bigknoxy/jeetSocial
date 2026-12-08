@@ -34,7 +34,7 @@
 Add a session-only feed toggle to switch between `latest` (default, recency-ordered) and `top` (kindness_points-ordered) views. `Top` uses kindness points accumulated in the last 24 hours and includes negative/zero values; tie-breaker is most recent first. Updates must be reflected in real time when kindness points change.
 
 ## Technical Context
-**Language/Version**: Python 3.10 (repository uses Python backend and Constitution requires 3.10)
+**Language/Version**: Python 3.13 (repository uses Python backend and Constitution requires 3.13)
 **Primary Dependencies**: Flask (existing project structure `app/`), SQLAlchemy/Flask-Migrate (alembic present), pytest, flake8
 **Storage**: PostgreSQL (project migrations and `DATABASE_URL` in env suggest Postgres)
 **Testing**: `pytest` for unit/integration/contract tests; contract tests created under `specs/002-kindness-points-view/contracts/tests`

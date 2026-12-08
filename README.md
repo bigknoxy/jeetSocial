@@ -3,7 +3,7 @@
 [![CI](https://github.com/bigknoxy/jeetSocial/actions/workflows/ci.yml/badge.svg)](https://github.com/bigknoxy/jeetSocial/actions/workflows/ci.yml)
 [![Codecov](https://codecov.io/gh/bigknoxy/jeetSocial/branch/main/graph/badge.svg)](https://codecov.io/gh/bigknoxy/jeetSocial)
 [![License](https://img.shields.io/github/license/bigknoxy/jeetSocial)](LICENSE)
-[![Python Version](https://img.shields.io/badge/python-3.10-blue.svg)](https://www.python.org/downloads/release/python-3100/)
+[![Python Version](https://img.shields.io/badge/python-3.13-blue.svg)](https://www.python.org/downloads/release/python-3130/)
 [![Last Commit](https://img.shields.io/github/last-commit/bigknoxy/jeetSocial)](https://github.com/bigknoxy/jeetSocial/commits/main)
 [![Issues](https://img.shields.io/github/issues/bigknoxy/jeetSocial)](https://github.com/bigknoxy/jeetSocial)
 
@@ -109,7 +109,7 @@ The jeetSocial post form is designed for mobile-first, accessible, and uplifting
 ## Quickstart / Onboarding
 
 ### Requirements
-- Python 3.10.12
+- Python 3.13.13
 - Docker & Docker Compose (recommended)
 - **Linux users:** You may need to run the following command before running `setup.sh` to install required build dependencies for Python:
   ```bash
@@ -134,7 +134,7 @@ You can set up your environment automatically with the provided script, or manua
    ```bash
    bash setup.sh
    ```
-   - The script will check for [pyenv](https://github.com/pyenv/pyenv), prompt to install if missing, and set up the correct Python version (3.10.12).
+   - The script will check for [pyenv](https://github.com/pyenv/pyenv), prompt to install if missing, and set up the correct Python version (3.13.13).
    - It will create and activate a virtual environment, install all dependencies, and set up pre-commit hooks.
    - Your environment will match CI and Docker for maximum consistency.
 
@@ -931,7 +931,7 @@ docker compose exec web python -c "import psutil; print(psutil.virtual_memory())
 **Python Environment:**
 ```bash
 # Verify Python version
-python --version  # Should be 3.10.x
+python --version  # Should be 3.13.x
 
 # Check virtual environment
 which python
