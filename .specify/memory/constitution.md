@@ -53,7 +53,7 @@ Integration and contract tests are required for all public APIs and for interact
 
 ## Additional Constraints & Runtime Requirements
 
-- Language & Platform: Python 3.10.x is the supported runtime for backend code. Docker and Docker Compose MUST be supported for local development and CI.
+- Language & Platform: Python 3.13.x is the supported runtime for backend code. Docker and Docker Compose MUST be supported for local development and CI.
 - Feature Flags: Feature flags are required for experimental moderation or rate-limiting changes.
 - Security & Secrets: No secrets are stored in the repository. Environment variables (e.g., `DATABASE_URL`, `SECRET_KEY`) MUST be used for credentials. Do not commit `.env` files.
 - Data Limits: Posts are limited to 280 characters. This constraint MUST be enforced at both client and server layers.

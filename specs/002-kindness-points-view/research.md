@@ -11,7 +11,7 @@ Decisions to support the feature "Kindness Points View" for jeetSocial: provide 
 
 ## Technical Decisions (Rationale)
 - Project Type: Web application (backend Python Flask + frontend static assets) — aligns with repo structure (`app/`, `static/`).
-- Language/Runtime: Python 3.10 (per Constitution and repo settings).
+- Language/Runtime: Python 3.13 (per Constitution and repo settings).
 - Storage: PostgreSQL (project already uses migrations/alembic; `DATABASE_URL` env var present in .env examples).
 - Testing: `pytest` for unit/integration; contract tests written as pytest tests that assert API contract and behavior. Flake8 for linting.
 - Contracts: Single endpoint to expose feed: `GET /posts` with query parameter `view` (`latest` | `top`). This keeps surface minimal and reuses existing feed API.
