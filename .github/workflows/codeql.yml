@@ -79,23 +79,23 @@ jobs:
 
       # Initialize CodeQL
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v3
+        uses: github/codeql-action/init@v4
         with:
           languages: python, javascript
 
       # Autobuild (for supported languages)
       - name: Autobuild
-        uses: github/codeql-action/autobuild@v3
+        uses: github/codeql-action/autobuild@v4
 
       # Run CodeQL Analysis
       - name: Perform CodeQL Analysis (Python)
-        uses: github/codeql-action/analyze@v3
+        uses: github/codeql-action/analyze@v4
         with:
           category: python-analysis
           languages: python
 
       - name: Perform CodeQL Analysis (JavaScript)
-        uses: github/codeql-action/analyze@v3
+        uses: github/codeql-action/analyze@v4
         with:
           category: javascript-analysis
           languages: javascript
@@ -103,4 +103,4 @@ jobs:
       # Upload results only for protected branches
       - name: Upload CodeQL results
         if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/heads/release/')
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
