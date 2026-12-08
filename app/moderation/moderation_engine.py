@@ -18,6 +18,11 @@ from .metrics import MetricsCollector
 from ..utils import _legacy_hate_speech_check as legacy_is_hate_speech, normalize_text
 
 
+def _env_flag(name: str, default: str = "0") -> bool:
+    """Parse a boolean environment flag ("1", "true", "yes", "on")."""
+    return os.getenv(name, default).strip().lower() in ("1", "true", "yes", "on")
+
+
 class IntelligentModerationEngine:
     """Four-layer intelligent moderation engine"""
 
@@ -44,11 +49,11 @@ class IntelligentModerationEngine:
         self.metrics = metrics
 
         # Feature flags
-        self.enable_ai_moderation = os.getenv("ENABLE_AI_MODERATION", "0") == "1"
+        self.enable_ai_moderation = _env_flag("ENABLE_AI_MODERATION", "0")
         self.enable_similarity_remote = (
-            os.getenv("ENABLE_SIMILARITY_REMOTE", "0") == "1"
+            _env_flag("ENABLE_SIMILARITY_REMOTE", "0")
         )
-        self.enable_moderation = os.getenv("ENABLE_MODERATION", "1") == "1"
+        self.enable_moderation = _env_flag("ENABLE_MODERATION", "1")
 
         # Daily AI budget tracking (simulated for Phase 1)
         self.daily_ai_budget = 1000  # Simulated daily budget
