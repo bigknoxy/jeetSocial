@@ -16,7 +16,7 @@
     "build:all": "npm run build:ts"
   },
   "dependencies": {
-    "@eslint/js": "^9.33.0",
+    "@eslint/js": "^10.0.1",
     "playwright": "^1.54.2",
     "socket.io-client": "^4.8.1"
   },
