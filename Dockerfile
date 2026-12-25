@@ -1,6 +1,6 @@
 # Multi-stage Dockerfile for jeetSocial
 # Stage 1: Build dependencies
-FROM python:3.13-alpine AS builder
+FROM python:3.15-alpine AS builder
 WORKDIR /app
 # Install build deps
 RUN apk add --no-cache build-base postgresql-client postgresql-dev curl
@@ -12,7 +12,7 @@ RUN pip install --target /install -r requirements-runtime.txt
 RUN pip install --target /install -r requirements-dev.txt
 
 # Stage 2: Final image
-FROM python:3.13-alpine
+FROM python:3.15-alpine
 # Install runtime deps
 RUN apk upgrade --no-cache && apk add --no-cache postgresql-client postgresql-dev
 WORKDIR /app
